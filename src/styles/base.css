@@ -1,0 +1,262 @@
+/* =========================================================================
+   МФЦ Клиника — Base / Design system
+   Warm editorial direction. Type: Spectral (display) · Manrope (UI) · JetBrains Mono (mono)
+   ========================================================================= */
+
+:root {
+  /* — Paper / surfaces — */
+  --paper:      #F2EDE3;   /* warm bone, primary background */
+  --paper-2:    #FBF8F1;   /* lighter card / raised */
+  --paper-3:    #E8E0D0;   /* deeper warm panel */
+  --enamel:     #FCFAF5;   /* near-white highlight */
+
+  /* — Ink / text — */
+  --ink:        #15120D;   /* near-black, warm */
+  --ink-2:      #29241D;
+  --ink-soft:   #463F34;
+  --muted:      #8A8273;
+  --muted-2:    #A7A091;
+
+  /* — Lines — */
+  --line:        rgba(21,18,13,.13);
+  --line-strong: rgba(21,18,13,.26);
+  --line-faint:  rgba(21,18,13,.07);
+
+  /* — Accent (bronze / warm gold) — */
+  --accent:      #A6703A;
+  --accent-deep: #8A5A2C;
+  --accent-bright:#C28A4C;
+  --accent-soft: rgba(166,112,58,.12);
+
+  /* on dark surfaces */
+  --d-bg:        #15120D;
+  --d-bg-2:      #1E1A14;
+  --d-paper:     #F2EDE3;
+  --d-muted:     rgba(242,237,227,.62);
+  --d-line:      rgba(242,237,227,.14);
+
+  /* — Type — */
+  --font-display: 'Spectral', 'Times New Roman', Georgia, serif;
+  --font-sans:    'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+
+  /* — Layout — */
+  --maxw: 1480px;
+  --gutter: clamp(20px, 4vw, 56px);
+  --radius: 6px;
+  --radius-lg: 14px;
+
+  /* — Motion — */
+  --e-out: cubic-bezier(.22,.61,.36,1);
+  --e-inout: cubic-bezier(.65,.05,.36,1);
+  --e-expo: cubic-bezier(.16,1,.3,1);
+
+  /* grain texture */
+  --grain-url: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  color-scheme: light;
+}
+
+/* ----------------------------------------------------------------- reset */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  /* native smooth-scroll off — Lenis drives it */
+}
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+img, svg, video, canvas { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; text-decoration: none; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { background: none; border: none; cursor: pointer; }
+ul, ol { list-style: none; }
+::selection { background: var(--ink); color: var(--paper); }
+
+/* hide native scrollbar look, keep function */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 10px; border: 3px solid var(--paper); }
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* ------------------------------------------------------------ typography */
+.display, h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -.018em;
+  line-height: 1;
+}
+em, .italic { font-style: italic; }
+.serif { font-family: var(--font-display); }
+.mono {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  letter-spacing: .02em;
+}
+
+/* mono eyebrow label */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: clamp(11px, .9vw, 12.5px);
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.eyebrow--accent { color: var(--accent); }
+.eyebrow--line { display: inline-flex; align-items: center; gap: 14px; }
+.eyebrow--line::before {
+  content: ""; width: 34px; height: 1px; background: currentColor; display: inline-block; opacity: .6;
+}
+
+.lead {
+  font-size: clamp(15.5px, 1.15vw, 18px);
+  line-height: 1.62;
+  color: var(--ink-soft);
+}
+
+/* ------------------------------------------------------------- utilities */
+.container { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: var(--gutter); }
+.section { padding-block: clamp(72px, 12vh, 168px); }
+.section--tight { padding-block: clamp(56px, 9vh, 120px); }
+.bleed { position: relative; }
+.center { text-align: center; }
+.acc { color: var(--accent); }
+.nowrap { white-space: nowrap; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* dark surface */
+.is-dark { background: var(--d-bg); color: var(--d-paper); }
+.is-dark .eyebrow { color: var(--d-muted); }
+.is-dark .lead { color: var(--d-muted); }
+.is-dark ::selection { background: var(--paper); color: var(--ink); }
+
+/* ------------------------------------------------------------ index meta */
+.index-row {
+  display: flex; justify-content: space-between; align-items: baseline;
+  gap: 24px; flex-wrap: wrap;
+}
+
+/* --------------------------------------------------------------- buttons */
+.btn {
+  position: relative;
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 14.5px; font-weight: 600; line-height: 1;
+  padding: 16px 26px; border-radius: 100px;
+  border: 1.3px solid transparent;
+  will-change: transform;
+  transition: transform .5s var(--e-expo), background-color .4s, color .4s, border-color .4s;
+}
+.btn .btn__arr { font-family: var(--font-mono); font-weight: 400; transition: transform .5s var(--e-expo); }
+.btn:hover .btn__arr { transform: translateX(4px); }
+.btn--solid { background: var(--ink); color: var(--paper); }
+.btn--solid:hover { background: var(--accent-deep); }
+.btn--ghost { border-color: var(--line-strong); color: var(--ink); }
+.btn--ghost:hover { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+.btn--light { background: var(--paper); color: var(--ink); }
+.btn--light:hover { background: var(--accent-bright); color: var(--ink); }
+.btn--sm { padding: 12px 20px; font-size: 13.5px; }
+.is-dark .btn--solid { background: var(--paper); color: var(--ink); }
+.is-dark .btn--solid:hover { background: var(--accent-bright); }
+.is-dark .btn--ghost { border-color: var(--d-line); color: var(--d-paper); }
+.is-dark .btn--ghost:hover { border-color: var(--paper); background: var(--paper); color: var(--ink); }
+
+/* animated underline link */
+.ulink { position: relative; display: inline-block; }
+.ulink::after {
+  content: ""; position: absolute; left: 0; bottom: -3px; width: 100%; height: 1.4px;
+  background: currentColor; transform: scaleX(0); transform-origin: right;
+  transition: transform .5s var(--e-expo);
+}
+.ulink:hover::after { transform: scaleX(1); transform-origin: left; }
+
+/* circle arrow chip */
+.chip {
+  width: 52px; height: 52px; border-radius: 50%;
+  border: 1.3px solid var(--line-strong);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); flex-shrink: 0;
+  transition: background-color .45s var(--e-out), color .45s, border-color .45s, transform .6s var(--e-expo);
+}
+
+/* ----------------------------------------------------------------- grain */
+.grain {
+  position: fixed; inset: 0; z-index: 9000; pointer-events: none;
+  mix-blend-mode: multiply; opacity: .045;
+  background-image: var(--grain-url);
+  background-size: 180px;
+}
+
+/* ------------------------------------------------------- custom cursor */
+.cursor { position: fixed; top: 0; left: 0; z-index: 9500; pointer-events: none; will-change: transform; }
+.cursor__dot {
+  position: fixed; top: 0; left: 0; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--ink); transform: translate(-50%, -50%);
+  z-index: 9501; pointer-events: none; will-change: transform;
+  transition: width .3s var(--e-out), height .3s var(--e-out), opacity .3s, background-color .3s;
+}
+.cursor__ring {
+  position: fixed; top: 0; left: 0; width: 40px; height: 40px; border-radius: 50%;
+  border: 1.2px solid var(--ink); transform: translate(-50%, -50%);
+  z-index: 9500; pointer-events: none; will-change: transform, width, height;
+  transition: width .45s var(--e-expo), height .45s var(--e-expo), opacity .4s, background-color .4s, border-color .4s, margin .45s var(--e-expo);
+  opacity: .5;
+}
+body.cursor-hover .cursor__ring { width: 64px; height: 64px; opacity: 1; background: var(--accent-soft); border-color: transparent; }
+body.cursor-hover .cursor__dot { opacity: 0; }
+body.cursor-down .cursor__ring { width: 30px; height: 30px; }
+.cursor-on-dark .cursor__dot { background: var(--paper); }
+.cursor-on-dark .cursor__ring { border-color: var(--paper); }
+/* label inside ring (e.g. "тащить", "смотреть") */
+.cursor__label {
+  position: fixed; top: 0; left: 0; transform: translate(-50%,-50%);
+  z-index: 9502; pointer-events: none; font-family: var(--font-mono);
+  font-size: 10px; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--paper); opacity: 0; transition: opacity .3s; white-space: nowrap;
+}
+body.cursor-label .cursor__label { opacity: 1; }
+
+@media (hover: none), (pointer: coarse) {
+  .cursor, .cursor__dot, .cursor__ring, .cursor__label { display: none !important; }
+}
+
+/* ------------------------------------------------------ page transition */
+.page-wipe {
+  position: fixed; inset: 0; z-index: 9800; pointer-events: none;
+  background: var(--ink);
+  transform: scaleY(0); transform-origin: bottom;
+  will-change: transform;
+}
+
+/* ------------------------------------------------ reveal initial states */
+/* Only hide when JS is active, to avoid FOUC-without-JS. JS animates to visible with .to() */
+html.js [data-reveal] { opacity: 0; transform: translateY(40px); }
+html.js [data-intro] { opacity: 0; transform: translateY(24px); }
+html.js [data-reveal-line] > *,
+html.js [data-intro-line] > * { transform: translateY(110%); will-change: transform; }
+.line-mask { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-reveal],
+  html.js [data-intro] { opacity: 1 !important; transform: none !important; }
+  html.js [data-reveal-line] > *,
+  html.js [data-intro-line] > * { transform: none !important; }
+  .grain { display: none; }
+  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}

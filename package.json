@@ -1,0 +1,20 @@
+{
+  "name": "mfc-clinic",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "МФЦ Клиника — стоматология полного цикла, Москва. Редизайн.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^5.4.0"
+  },
+  "dependencies": {
+    "gsap": "^3.12.5",
+    "lenis": "^1.1.0",
+    "three": "^0.160.0"
+  }
+}
